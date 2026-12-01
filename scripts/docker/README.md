@@ -3,7 +3,7 @@
 Goal: Run all Composer scripts (including `precommit`) and Pest inside a Linux Docker container from PhpStorm on Windows, mirroring CI.
 
 Detected from this repo:
-- PHP: ^8.4 (composer.json), CI uses 8.4 with Xdebug
+- PHP: ^8.5 (composer.json), CI uses 8.5 with Xdebug
 - Node: 22 (CI)
 - Coverage driver: Xdebug (preferred single driver)
 - DB: SQLite locally (`database/database.sqlite`)
@@ -23,7 +23,7 @@ Prereq: Docker Desktop running.
   docker compose run --rm app php -m | grep -i sqlite
 
 Expectations:
-- PHP 8.4.x
+- PHP 8.5.x
 - Xdebug section present, mode: coverage,develop
 - sqlite3 and pdo_sqlite in module list
 
@@ -67,7 +67,7 @@ Expectations:
   - Default configuration file: $PROJECT_DIR$/phpunit.xml (Pest reads it)
 
 Verification from PhpStorm (Run Anything):
-- php -v    → shows PHP 8.4 from /usr/local/bin/php inside container
+- php -v    → shows PHP 8.5 from /usr/local/bin/php inside container
 - composer -V → shows Composer 2.x
 - vendor/bin/pest --version → shows Pest 3.x
 

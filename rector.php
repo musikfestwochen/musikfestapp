@@ -64,7 +64,7 @@ return static function (RectorConfig $rectorConfig): void {
         SetList::CODE_QUALITY,
         SetList::CODING_STYLE,
         SetList::TYPE_DECLARATION,
-        SetList::PHP_84,
+        SetList::PHP_85,
         SetList::EARLY_RETURN,
         PestSetList::CODING_STYLE,
     ]);
@@ -73,5 +73,5 @@ return static function (RectorConfig $rectorConfig): void {
         DeclareStrictTypesRector::class,
     ]);
 
-    $rectorConfig->phpVersion(PhpVersion::PHP_84);
+    $rectorConfig->phpVersion(PhpVersion::PHP_85);
 };

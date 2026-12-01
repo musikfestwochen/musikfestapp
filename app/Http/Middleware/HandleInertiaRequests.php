@@ -8,6 +8,7 @@ use App\Services\GlobalPermissionService;
 use Illuminate\Foundation\Inspiring;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
+use Override;
 
 class HandleInertiaRequests extends Middleware
 {
@@ -18,20 +19,13 @@ class HandleInertiaRequests extends Middleware
      *
      * @var string
      */
+    #[Override]
     protected $rootView = 'app';
-
-    /**
-     * The GlobalPermissionService instance.
-     */
-    protected GlobalPermissionService $globalPermissionService;
 
     /**
      * Create a new middleware instance.
      */
-    public function __construct(GlobalPermissionService $globalPermissionService)
-    {
-        $this->globalPermissionService = $globalPermissionService;
-    }
+    public function __construct(protected GlobalPermissionService $globalPermissionService) {}
 
     /**
      * Determines the current asset version.

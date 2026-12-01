@@ -1,6 +1,6 @@
 # Dev-only Dockerfile for running Composer scripts and tests in Linux
-# PHP version comes from composer.json (^8.4) and CI (8.4)
-ARG PHP_VERSION=8.4
+# PHP version comes from composer.json (^8.5) and CI (8.5)
+ARG PHP_VERSION=8.5
 FROM php:${PHP_VERSION}-cli
 
 # Install system dependencies (incl. build tools for PECL via $PHPIZE_DEPS)

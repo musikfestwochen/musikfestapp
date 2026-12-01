@@ -1,6 +1,6 @@
 # Testing Guidelines for Laravel + Vue (Inertia.js) Application
 
-This document outlines the refined testing strategy for our Laravel 12 + Vue 3 (Inertia.js) application using PHP 8.4.
+This document outlines the refined testing strategy for our Laravel 12 + Vue 3 (Inertia.js) application using PHP 8.5.
 It better distinguishes between unit, integration, and feature tests based on dependency context and emphasizes
 pragmatic, context-sensitive test coverage.
 
