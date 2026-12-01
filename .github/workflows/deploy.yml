@@ -93,8 +93,8 @@ jobs:
 
             echo "Starting Deployment"
 
-            PHP_BIN="/opt/php8.4/bin/php"
-            COMPOSER_BIN="/opt/php8.4/bin/composer"
+            PHP_BIN="/opt/php8.5/bin/php"
+            COMPOSER_BIN="/opt/php8.5/bin/composer"
             APP_PATH="/home/clients/58c2b2f1ec280a97dfe624b840e761b7/sites/musikfestapp"
 
             cd "$APP_PATH"
@@ -149,6 +149,6 @@ jobs:
             cd /home/clients/58c2b2f1ec280a97dfe624b840e761b7/sites/musikfestapp
 
             echo "Bringing application back online..."
-            /opt/php8.4/bin/php artisan up
+            /opt/php8.5/bin/php artisan up
 
             echo "Deployment complete!"

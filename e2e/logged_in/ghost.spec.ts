@@ -115,6 +115,7 @@ test('superadmin can click through main app flows (ghost test)', async ({ page }
     await page.getByRole('textbox', { name: 'Name' }).fill(orgName);
     await page.getByRole('textbox', { name: 'Slug' }).fill(orgSlug);
     await page.getByRole('button', { name: 'Create Organization' }).click();
+    await page.waitForURL(/\/admin\/organizations(?:\?|$)/);
     console.log('Organization created, searching for organization in table...');
 
     // Paginate through organizations to find the created organization

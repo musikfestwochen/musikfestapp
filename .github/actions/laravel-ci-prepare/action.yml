@@ -5,7 +5,7 @@ inputs:
   php-version:
     description: PHP version
     required: false
-    default: '8.4'
+    default: '8.5'
   node-version:
     description: Node version
     required: false

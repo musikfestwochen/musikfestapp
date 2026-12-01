@@ -37,7 +37,7 @@ use function Laravel\Prompts\task;
 use function Laravel\Prompts\warning;
 
 /**
- * @phpstan-type Scenario array{days: int, areas: int, sensors_per_area: int, granularity_minutes: int, interval_minutes: int, description: string}
+ * @phpstan-type Scenario array{days: int, areas: int<1, 8>, sensors_per_area: int, granularity_minutes: int, interval_minutes: int, description: string}
  * @phpstan-type SeedData array{organization_id: int, event_id: int, areas_count: int, sensors_count: int, assignments_count: int, interval_counts_total: int, event_days: int, granularity_minutes: int}
  * @phpstan-type SeedMetrics array{wall_time_ms: float, peak_memory_mib: float, areas_count: int, sensors_count: int, assignments_count: int, interval_counts_total: int, event_days: int, granularity_minutes: int}
  * @phpstan-type MeasurementMetric array{mean: float|int, p5: float|int, p95: float|int, iterations: int}
