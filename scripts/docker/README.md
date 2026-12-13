@@ -4,7 +4,7 @@ Goal: Run all Composer scripts (including `precommit`) and Pest inside a Linux D
 
 Detected from this repo:
 - PHP: ^8.5 (composer.json), CI uses 8.5 with Xdebug
-- Node: 22 (CI)
+- Node: 24 (CI)
 - Coverage driver: Xdebug (preferred single driver)
 - DB: SQLite locally (`database/database.sqlite`)
 
@@ -32,7 +32,7 @@ Expectations:
 - Composer (with cache volume):
   docker compose run --rm app composer install --no-interaction
 
-- Node deps (Node 22 is available inside app container):
+- Node deps (Node 24 is available inside app container):
   docker compose run --rm app npm i
 
 - Tooling checks:
@@ -89,4 +89,4 @@ These invoke docker compose run --rm app ... under the hood.
 ## Notes
 - Only Xdebug is enabled as coverage driver.
 - SQLite is the default DB. The `.env.example` template uses `DB_CONNECTION=sqlite`. DB file path: `database/database.sqlite`.
-- The PHP container also has Node 22 installed to support npm commands inside Composer scripts.
+- The PHP container also has Node 24 installed to support npm commands inside Composer scripts.

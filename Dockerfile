@@ -21,7 +21,7 @@ RUN apt-get update \
     && rm -rf /var/lib/apt/lists/*
 
 # Install Node.js (major version configurable via NODE_MAJOR build-arg)
-ARG NODE_MAJOR=22
+ARG NODE_MAJOR=24
 RUN set -eux; \
     curl -fsSL https://deb.nodesource.com/setup_${NODE_MAJOR}.x | bash -; \
     apt-get update; \
