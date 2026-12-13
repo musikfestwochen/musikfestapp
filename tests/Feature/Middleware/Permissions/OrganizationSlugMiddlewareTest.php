@@ -28,17 +28,11 @@ it('handles non object organization parameter', function () {
 
     // Create a request with a non-object organization parameter
     $request = Request::create('/some-slug/dashboard', 'GET');
-    $request->setRouteResolver(function () {
-        return new Route('GET', '/{organization}/dashboard', function (): Response {
-            return new Response;
-        })->bind(request());
-    });
+    $request->setRouteResolver(fn () => new Route('GET', '/{organization}/dashboard', fn (): Response => new Response)->bind(request()));
     $request->route()->setParameter('organization', 'some-slug'); // String instead of object
 
     // Run the middleware
-    $response = $middleware->handle($request, function ($req): Response {
-        return new Response('Test Response');
-    });
+    $response = $middleware->handle($request, fn ($req): Response => new Response('Test Response'));
 
     // Assert that the response is passed through
     expect($response->getContent())->toBe('Test Response');
@@ -122,16 +116,10 @@ it('sets global org id when no organization parameter is present', function () {
 
     // Create a request with no organization parameter
     $request = Request::create('/some-route', 'GET');
-    $request->setRouteResolver(function () {
-        return new Route('GET', '/some-route', function (): Response {
-            return new Response;
-        })->bind(request());
-    });
+    $request->setRouteResolver(fn () => new Route('GET', '/some-route', fn (): Response => new Response)->bind(request()));
 
     // Run the middleware
-    $response = $middleware->handle($request, function ($req): Response {
-        return new Response('Test Response');
-    });
+    $response = $middleware->handle($request, fn ($req): Response => new Response('Test Response'));
 
     // Assert that the response is passed through
     expect($response->getContent())->toBe('Test Response');
@@ -150,20 +138,14 @@ it('sets global org id when organization is object without id property', functio
 
     // Create a request with an organization parameter that is an object without id property
     $request = Request::create('/some-object/dashboard', 'GET');
-    $request->setRouteResolver(function () {
-        return new Route('GET', '/{organization}/dashboard', function (): Response {
-            return new Response;
-        })->bind(request());
-    });
+    $request->setRouteResolver(fn () => new Route('GET', '/{organization}/dashboard', fn (): Response => new Response)->bind(request()));
 
     // Create a stdClass object without id property
     $objectWithoutId = new stdClass;
     $request->route()->setParameter('organization', $objectWithoutId);
 
     // Run the middleware
-    $response = $middleware->handle($request, function ($req): Response {
-        return new Response('Test Response');
-    });
+    $response = $middleware->handle($request, fn ($req): Response => new Response('Test Response'));
 
     // Assert that the response is passed through
     expect($response->getContent())->toBe('Test Response');
@@ -186,9 +168,7 @@ it('sets organization id when organization is object with id property', function
     // Create a request
     $request = Request::create('/test-org/dashboard', 'GET');
     $request->setRouteResolver(function () use ($organization): Route {
-        $route = new Route('GET', '/{organization}/dashboard', function (): Response {
-            return new Response;
-        });
+        $route = new Route('GET', '/{organization}/dashboard', fn (): Response => new Response);
         $route->bind(request());
         $route->setParameter('organization', $organization);
 
@@ -196,9 +176,7 @@ it('sets organization id when organization is object with id property', function
     });
 
     // Run the middleware
-    $response = $middleware->handle($request, function ($req): Response {
-        return new Response('Test Response');
-    });
+    $response = $middleware->handle($request, fn ($req): Response => new Response('Test Response'));
 
     // Assert that the response is passed through
     expect($response->getContent())->toBe('Test Response');
@@ -217,19 +195,13 @@ it('sets global org id when organization parameter is null', function () {
 
     // Create a request with a null organization parameter
     $request = Request::create('/null-org/dashboard', 'GET');
-    $request->setRouteResolver(function () {
-        return new Route('GET', '/{organization}/dashboard', function (): Response {
-            return new Response;
-        })->bind(request());
-    });
+    $request->setRouteResolver(fn () => new Route('GET', '/{organization}/dashboard', fn (): Response => new Response)->bind(request()));
 
     // Set the organization parameter to null
     $request->route()->setParameter('organization', null);
 
     // Run the middleware
-    $response = $middleware->handle($request, function ($req): Response {
-        return new Response('Test Response');
-    });
+    $response = $middleware->handle($request, fn ($req): Response => new Response('Test Response'));
 
     // Assert that the response is passed through
     expect($response->getContent())->toBe('Test Response');

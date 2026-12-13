@@ -16,11 +16,11 @@ function validateStageSafetySensorRequest(
     ?Sensor $sensor = null,
 ): Validator {
     $request->merge($data);
-    $request->setRouteResolver(fn (): object => new class($organization, $sensor)
+    $request->setRouteResolver(fn (): object => new readonly class($organization, $sensor)
     {
         public function __construct(
-            private readonly Organization $organization,
-            private readonly ?Sensor $sensor,
+            private Organization $organization,
+            private ?Sensor $sensor,
         ) {}
 
         public function parameter(string $name, mixed $default = null): mixed

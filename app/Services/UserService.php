@@ -115,24 +115,22 @@ class UserService
 
             $roleOrder = array_flip(self::ORGANIZATION_ROLE_NAMES);
 
-            return $users->map(function (User $user) use ($roleOrder): array {
-                return [
-                    ...$user->attributesToArray(),
-                    'organization_roles' => $user->roles
-                        ->sortBy(function (Model $role) use ($roleOrder): int {
-                            $name = $role->getAttribute('name');
+            return $users->map(fn (User $user): array => [
+                ...$user->attributesToArray(),
+                'organization_roles' => $user->roles
+                    ->sortBy(function (Model $role) use ($roleOrder): int {
+                        $name = $role->getAttribute('name');
 
-                            return is_string($name) ? ($roleOrder[$name] ?? PHP_INT_MAX) : PHP_INT_MAX;
-                        })
-                        ->map(fn (Model $role): array => [
-                            'name' => $role->getAttribute('name'),
-                            'display_name' => $role->getAttribute('display_name'),
-                            'description' => $role->getAttribute('description'),
-                        ])
-                        ->values()
-                        ->all(),
-                ];
-            });
+                        return is_string($name) ? ($roleOrder[$name] ?? PHP_INT_MAX) : PHP_INT_MAX;
+                    })
+                    ->map(fn (Model $role): array => [
+                        'name' => $role->getAttribute('name'),
+                        'display_name' => $role->getAttribute('display_name'),
+                        'description' => $role->getAttribute('description'),
+                    ])
+                    ->values()
+                    ->all(),
+            ]);
         } finally {
             setPermissionsOrgId($previousOrganizationId);
         }

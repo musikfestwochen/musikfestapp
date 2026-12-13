@@ -92,9 +92,7 @@ function mockCacheRememberWithClosure(string $cacheKey): void
     Cache::shouldReceive('remember')
         ->with($cacheKey, CACHE_DURATION, Mockery::type('Closure'))
         ->once()
-        ->andReturnUsing(function ($key, $duration, $closure) {
-            return $closure();
-        });
+        ->andReturnUsing(fn ($key, $duration, $closure) => $closure());
 }
 
 function mockCacheForget(string $cacheKey): void
@@ -252,9 +250,7 @@ describe('canGlobally', function () {
         Cache::shouldReceive('remember')
             ->with($cacheKey, CACHE_DURATION, Mockery::type('Closure'))
             ->once()
-            ->andReturnUsing(function ($key, $duration, $closure) {
-                return $closure();
-            });
+            ->andReturnUsing(fn ($key, $duration, $closure) => $closure());
         $result = GlobalPermissionService::canGlobally($user, 'any-ability');
         expect($result)->toBeTrue();
     });

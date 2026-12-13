@@ -621,7 +621,6 @@ describe('extractCountsFromItems', function () {
     {
         $ref = new ReflectionClass($service);
         $method = $ref->getMethod('extractCountsFromItems');
-        $method->setAccessible(true);
 
         return $method->invoke($service, $items);
     }

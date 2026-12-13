@@ -25,21 +25,14 @@ it('has correct rules with user ID', function () {
 
     // Create the request and set the user
     $request = new UserUpdateRequest;
-    $request->setRouteResolver(function () use ($user): object {
-        return new class($user)
+    $request->setRouteResolver(fn (): object => new class($user)
+    {
+        public function __construct(protected $user) {}
+
+        public function parameter($name)
         {
-            protected $user;
-
-            public function __construct($user)
-            {
-                $this->user = $user;
-            }
-
-            public function parameter($name)
-            {
-                return $name === 'user' ? $this->user : null;
-            }
-        };
+            return $name === 'user' ? $this->user : null;
+        }
     });
 
     expect($request->rules())->toBe([
@@ -54,14 +47,12 @@ it('has correct rules with user ID', function () {
 it('has correct rules with null user', function () {
     // Create the request and set the user to null
     $request = new UserUpdateRequest;
-    $request->setRouteResolver(function (): object {
-        return new class
+    $request->setRouteResolver(fn (): object => new class
+    {
+        public function parameter($name): null
         {
-            public function parameter($name): null
-            {
-                return null;
-            }
-        };
+            return null;
+        }
     });
 
     expect($request->rules())->toBe([

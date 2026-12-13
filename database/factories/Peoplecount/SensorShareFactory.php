@@ -38,20 +38,16 @@ class SensorShareFactory extends Factory
 
     public function withSensor(Sensor $sensor): static
     {
-        return $this->state(function (array $attributes) use ($sensor): array {
-            return [
-                'sensor_id' => $sensor->id,
-                'owner_organization_id' => $sensor->organization_id,
-            ];
-        });
+        return $this->state(fn (array $attributes): array => [
+            'sensor_id' => $sensor->id,
+            'owner_organization_id' => $sensor->organization_id,
+        ]);
     }
 
     public function withBorrowerOrganization(Organization $organization): static
     {
-        return $this->state(function (array $attributes) use ($organization): array {
-            return [
-                'borrower_organization_id' => $organization->id,
-            ];
-        });
+        return $this->state(fn (array $attributes): array => [
+            'borrower_organization_id' => $organization->id,
+        ]);
     }
 }

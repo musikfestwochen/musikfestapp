@@ -141,9 +141,7 @@ class SensorService
 
                 $latest = $counts->first();
                 $isRecent = $latest && $latest->ts_to->greaterThanOrEqualTo($recentThreshold);
-                $anyNonZero = $counts->contains(function (IntervalCount $c): bool {
-                    return ($c->count_in ?? 0) > 0 || ($c->count_out ?? 0) > 0;
-                });
+                $anyNonZero = $counts->contains(fn (IntervalCount $c): bool => ($c->count_in ?? 0) > 0 || ($c->count_out ?? 0) > 0);
 
                 $sensorPayload = [
                     'id' => $sensor->id,
@@ -153,14 +151,12 @@ class SensorService
                     'name' => $sensor->name,
                     'label' => $activeAssignments?->count() === 1 ? $activeAssignments->first()?->label : null,
                     'latest_ts' => $latest ? $latest->ts_to->toIso8601String() : null,
-                    'interval_counts' => $counts->map(function (IntervalCount $c): array {
-                        return [
-                            'ts_from' => $c->ts_from->toIso8601String(),
-                            'ts_to' => $c->ts_to->toIso8601String(),
-                            'count_in' => (int) $c->count_in,
-                            'count_out' => (int) $c->count_out,
-                        ];
-                    })->all(),
+                    'interval_counts' => $counts->map(fn (IntervalCount $c): array => [
+                        'ts_from' => $c->ts_from->toIso8601String(),
+                        'ts_to' => $c->ts_to->toIso8601String(),
+                        'count_in' => (int) $c->count_in,
+                        'count_out' => (int) $c->count_out,
+                    ])->all(),
                 ];
 
                 if ($isRecent) {

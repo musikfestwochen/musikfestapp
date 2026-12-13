@@ -92,9 +92,7 @@ it('ensures each class appears exactly once in covers() annotations', function (
                     }
 
                     // Track this class -> test file mapping
-                    if (! isset($classToTestFileMap[$coveredClass])) {
-                        $classToTestFileMap[$coveredClass] = [];
-                    }
+                    $classToTestFileMap[$coveredClass] ??= [];
 
                     $classToTestFileMap[$coveredClass][] = $testFile;
                 }

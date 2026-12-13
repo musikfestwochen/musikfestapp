@@ -15,9 +15,9 @@ it('defines controlled sensor and scoped identity rules', function () {
 
     $request = new SensorStoreRequest;
     $request->merge(['manufacturer' => 'broadweigh']);
-    $request->setRouteResolver(fn (): object => new class($organization)
+    $request->setRouteResolver(fn (): object => new readonly class($organization)
     {
-        public function __construct(private readonly Organization $organization) {}
+        public function __construct(private Organization $organization) {}
 
         public function parameter(string $name, mixed $default = null): mixed
         {

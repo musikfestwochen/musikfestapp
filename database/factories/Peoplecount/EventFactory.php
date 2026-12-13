@@ -38,11 +38,9 @@ class EventFactory extends Factory
      */
     public function withOrganization(Organization $organization): static
     {
-        return $this->state(function (array $attributes) use ($organization): array {
-            return [
-                'organization_id' => $organization->id,
-            ];
-        });
+        return $this->state(fn (array $attributes): array => [
+            'organization_id' => $organization->id,
+        ]);
     }
 
     /**
@@ -50,11 +48,9 @@ class EventFactory extends Factory
      */
     public function withRandomOrganization(): static
     {
-        return $this->state(function (array $attributes): array {
-            return [
-                'organization_id' => Organization::query()->inRandomOrder()->first()->id ?? Organization::factory()->create()->id,
-            ];
-        });
+        return $this->state(fn (array $attributes): array => [
+            'organization_id' => Organization::query()->inRandomOrder()->first()->id ?? Organization::factory()->create()->id,
+        ]);
     }
 
     /**

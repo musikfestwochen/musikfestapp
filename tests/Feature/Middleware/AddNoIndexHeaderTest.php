@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 it('adds the robots header to successful responses', function () {
     $this->get('/up')
         ->assertOk()

@@ -86,9 +86,7 @@ class User extends Authenticatable implements MustVerifyEmail
      */
     protected function phone(): Attribute
     {
-        return Attribute::make(set: function (?string $value): array {
-            return ['phone' => self::normalizePhone($value)];
-        });
+        return Attribute::make(set: fn (?string $value): array => ['phone' => self::normalizePhone($value)]);
     }
 
     public static function normalizePhone(?string $value): ?string

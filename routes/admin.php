@@ -9,9 +9,7 @@ use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
 Route::middleware(['permissions.global_organization', 'auth', 'verified'])->group(function () {
-    Route::get('admin/dashboard', function () {
-        return Inertia::render('admin/Dashboard');
-    })->name('admin.dashboard');
+    Route::get('admin/dashboard', fn () => Inertia::render('admin/Dashboard'))->name('admin.dashboard');
     Route::patch('admin/peoplecount-aggregations', [PeoplecountAggregationController::class, 'update'])
         ->name('admin.peoplecount-aggregations.update');
     Route::delete('admin/peoplecount-aggregations', [PeoplecountAggregationController::class, 'destroy'])

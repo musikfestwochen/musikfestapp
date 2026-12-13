@@ -201,12 +201,10 @@ it('tests if no unwanted routes are exposed', function () {
     Artisan::call('route:list --json');
     $output = json_decode(Artisan::output(), true);
 
-    $output = collect($output)->map(function (array $route) use ($normalizeRouteUri): array {
-        return [
-            'method' => $route['method'],
-            'uri' => $normalizeRouteUri($route['uri']),
-        ];
-    })
+    $output = collect($output)->map(fn (array $route): array => [
+        'method' => $route['method'],
+        'uri' => $normalizeRouteUri($route['uri']),
+    ])
         ->reject(fn (array $route): bool => $shouldIgnoreRoute($route['uri']))
         // Sort output by method and uri
         ->sortBy(['method', 'uri'])

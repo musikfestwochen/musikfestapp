@@ -62,17 +62,11 @@ class AppServiceProvider extends ServiceProvider
             );
         });
 
-        Gate::before(function (User $user, string $ability): ?bool {
-            return GlobalPermissionService::canGlobally($user, $ability);
-        });
+        Gate::before(fn (User $user, string $ability): ?bool => GlobalPermissionService::canGlobally($user, $ability));
 
-        Gate::define('viewPulse', function (User $user) {
-            return $user->can('admin.pulse');
-        });
+        Gate::define('viewPulse', fn (User $user) => $user->can('admin.pulse'));
 
-        Gate::define('viewLogViewer', function (User $user) {
-            return $user->can('admin.logs');
-        });
+        Gate::define('viewLogViewer', fn (User $user) => $user->can('admin.logs'));
 
         // Register event listeners directly using the Event facade
         Event::listen(

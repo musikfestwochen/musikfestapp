@@ -35,11 +35,9 @@ class AreaSingleResetFactory extends Factory
      */
     public function withArea(Area $area): static
     {
-        return $this->state(function (array $attributes) use ($area): array {
-            return [
-                'area_id' => $area->id,
-            ];
-        });
+        return $this->state(fn (array $attributes): array => [
+            'area_id' => $area->id,
+        ]);
     }
 
     /**
@@ -47,11 +45,9 @@ class AreaSingleResetFactory extends Factory
      */
     public function withCreatedBy(User $user): static
     {
-        return $this->state(function (array $attributes) use ($user): array {
-            return [
-                'created_by' => $user->id,
-            ];
-        });
+        return $this->state(fn (array $attributes): array => [
+            'created_by' => $user->id,
+        ]);
     }
 
     /**
@@ -59,11 +55,9 @@ class AreaSingleResetFactory extends Factory
      */
     public function withResetValue(int $value): static
     {
-        return $this->state(function (array $attributes) use ($value): array {
-            return [
-                'reset_value' => $value,
-            ];
-        });
+        return $this->state(fn (array $attributes): array => [
+            'reset_value' => $value,
+        ]);
     }
 
     /**
@@ -71,10 +65,8 @@ class AreaSingleResetFactory extends Factory
      */
     public function withEffectiveAt(\DateTimeInterface $effectiveAt): static
     {
-        return $this->state(function (array $attributes) use ($effectiveAt): array {
-            return [
-                'effective_at' => $effectiveAt,
-            ];
-        });
+        return $this->state(fn (array $attributes): array => [
+            'effective_at' => $effectiveAt,
+        ]);
     }
 }

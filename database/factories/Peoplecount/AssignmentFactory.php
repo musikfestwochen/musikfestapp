@@ -90,11 +90,9 @@ class AssignmentFactory extends Factory
      */
     public function withSensor(Sensor $sensor): static
     {
-        return $this->state(function (array $attributes) use ($sensor): array {
-            return [
-                'sensor_id' => $sensor->id,
-            ];
-        });
+        return $this->state(fn (array $attributes): array => [
+            'sensor_id' => $sensor->id,
+        ]);
     }
 
     /**
@@ -102,10 +100,8 @@ class AssignmentFactory extends Factory
      */
     public function withDirectionFlipped(bool $directionFlipped): static
     {
-        return $this->state(function (array $attributes) use ($directionFlipped): array {
-            return [
-                'direction_flipped' => $directionFlipped,
-            ];
-        });
+        return $this->state(fn (array $attributes): array => [
+            'direction_flipped' => $directionFlipped,
+        ]);
     }
 }

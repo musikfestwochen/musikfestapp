@@ -26,21 +26,14 @@ it('has correct rules with organization ID', function () {
 
     // Create the request and set the organization
     $request = new OrganizationUpdateRequest;
-    $request->setRouteResolver(function () use ($organization): object {
-        return new class($organization)
+    $request->setRouteResolver(fn (): object => new class($organization)
+    {
+        public function __construct(protected $organization) {}
+
+        public function parameter($name)
         {
-            protected $organization;
-
-            public function __construct($organization)
-            {
-                $this->organization = $organization;
-            }
-
-            public function parameter($name)
-            {
-                return $name === 'organization' ? $this->organization : null;
-            }
-        };
+            return $name === 'organization' ? $this->organization : null;
+        }
     });
 
     expect($request->rules())->toBe([
@@ -57,14 +50,12 @@ it('has correct rules with organization ID', function () {
 it('has correct rules with null organization', function () {
     // Create the request and set the organization to null
     $request = new OrganizationUpdateRequest;
-    $request->setRouteResolver(function (): object {
-        return new class
+    $request->setRouteResolver(fn (): object => new class
+    {
+        public function parameter($name): null
         {
-            public function parameter($name): null
-            {
-                return null;
-            }
-        };
+            return null;
+        }
     });
 
     expect($request->rules())->toBe([

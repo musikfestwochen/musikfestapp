@@ -42,11 +42,9 @@ class AreaRecurringResetFactory extends Factory
      */
     public function withArea(Area $area): static
     {
-        return $this->state(function (array $attributes) use ($area): array {
-            return [
-                'area_id' => $area->id,
-            ];
-        });
+        return $this->state(fn (array $attributes): array => [
+            'area_id' => $area->id,
+        ]);
     }
 
     /**
@@ -54,11 +52,9 @@ class AreaRecurringResetFactory extends Factory
      */
     public function withResetValue(int $value): static
     {
-        return $this->state(function (array $attributes) use ($value): array {
-            return [
-                'reset_value' => $value,
-            ];
-        });
+        return $this->state(fn (array $attributes): array => [
+            'reset_value' => $value,
+        ]);
     }
 
     /**
@@ -66,11 +62,9 @@ class AreaRecurringResetFactory extends Factory
      */
     public function withResetTime(string $resetTime): static
     {
-        return $this->state(function (array $attributes) use ($resetTime): array {
-            return [
-                'reset_time' => $resetTime,
-            ];
-        });
+        return $this->state(fn (array $attributes): array => [
+            'reset_time' => $resetTime,
+        ]);
     }
 
     /**
@@ -78,10 +72,8 @@ class AreaRecurringResetFactory extends Factory
      */
     public function withTimezone(string $timezone): static
     {
-        return $this->state(function (array $attributes) use ($timezone): array {
-            return [
-                'timezone' => $timezone,
-            ];
-        });
+        return $this->state(fn (array $attributes): array => [
+            'timezone' => $timezone,
+        ]);
     }
 }
