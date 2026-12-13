@@ -32,20 +32,16 @@ class SensorFactory extends Factory
 
     public function withOrganization(Organization $organization): static
     {
-        return $this->state(function (array $attributes) use ($organization): array {
-            return [
-                'organization_id' => $organization->id,
-            ];
-        });
+        return $this->state(fn (array $attributes): array => [
+            'organization_id' => $organization->id,
+        ]);
     }
 
     public function withRandomOrganization(): static
     {
-        return $this->state(function (array $attributes): array {
-            return [
-                'organization_id' => Organization::query()->inRandomOrder()->first()->id ?? Organization::factory()->create()->id,
-            ];
-        });
+        return $this->state(fn (array $attributes): array => [
+            'organization_id' => Organization::query()->inRandomOrder()->first()->id ?? Organization::factory()->create()->id,
+        ]);
     }
 
     /**
@@ -63,11 +59,9 @@ class SensorFactory extends Factory
      */
     public function axisP88152(): static
     {
-        return $this->state(function (array $attributes): array {
-            return [
-                'vendor' => 'Axis',
-                'model' => 'P8815-2',
-            ];
-        });
+        return $this->state(fn (array $attributes): array => [
+            'vendor' => 'Axis',
+            'model' => 'P8815-2',
+        ]);
     }
 }

@@ -1,0 +1,78 @@
+# Advisory audits for PHP and Node dependencies. Informational only: they never gate
+# merging because an advisory can outlive any PR and deadlock parallel dependency updates.
+name: dependency-audits
+
+on:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - '.npmrc'
+      - 'composer.json'
+      - 'composer.lock'
+      - 'package.json'
+      - 'package-lock.json'
+  merge_group:
+    branches:
+      - main
+  push:
+    branches:
+      - main
+  schedule:
+    - cron: '35 4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  composer-audit:
+    if: ${{ github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Prepare PHP environment
+        uses: ./.github/actions/laravel-ci-prepare
+        timeout-minutes: 5
+        with:
+          coverage: 'none'
+          setup-node: 'false'
+          install-php-dependencies: 'false'
+          install-node-dependencies: 'false'
+          bootstrap-laravel: 'false'
+          create-sqlite-database: 'false'
+          publish-ziggy: 'false'
+
+      - name: Validate Composer files
+        run: composer validate --strict --no-check-publish
+
+      - name: Audit Composer advisories (fail on medium+ or unrated)
+        run: |
+          set -euo pipefail
+          composer audit --locked --format=json --no-interaction > composer-audit.json || true
+          php -r '$data = json_decode(file_get_contents("composer-audit.json"), true); if (!is_array($data)) { fwrite(STDERR, "Failed to parse composer audit JSON\n"); exit(1);} $fail = false; foreach (($data["advisories"] ?? []) as $package => $advisories) { foreach ($advisories as $advisory) { $severity = strtolower((string) ($advisory["severity"] ?? "")); if (in_array($severity, ["low", "info"], true)) { continue; } $label = $severity !== "" ? $severity : "unknown"; $id = $advisory["advisoryId"] ?? ($advisory["cve"] ?? "unknown"); fwrite(STDERR, sprintf("[%s] %s (%s)\n", $label, $package, $id)); $fail = true; } } if ($fail) { exit(1);} echo "No medium/high/critical or unrated Composer advisories found.\n";'
+
+  npm-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Prepare Node environment
+        uses: ./.github/actions/laravel-ci-prepare
+        timeout-minutes: 5
+        with:
+          coverage: 'none'
+          setup-php: 'false'
+          install-php-dependencies: 'false'
+          install-node-dependencies: 'false'
+          bootstrap-laravel: 'false'
+          create-sqlite-database: 'false'
+          publish-ziggy: 'false'
+
+      - name: Audit npm advisories (fail on high+)
+        run: npm audit --audit-level=high --package-lock-only

@@ -89,9 +89,7 @@ class VerifyWebcronToken
         return Cache::remember(
             self::ALLOWED_IPS_CACHE_KEY,
             now()->addMinutes(self::CACHE_TTL_MINUTES),
-            function (): array {
-                return $this->fetchAllowedIpsFromApi();
-            }
+            fn (): array => $this->fetchAllowedIpsFromApi()
         );
     }
 

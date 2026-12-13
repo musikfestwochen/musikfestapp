@@ -31,11 +31,9 @@ class AreaFactory extends Factory
      */
     public function withEvent(Event $event): static
     {
-        return $this->state(function (array $attributes) use ($event): array {
-            return [
-                'event_id' => $event->id,
-            ];
-        });
+        return $this->state(fn (array $attributes): array => [
+            'event_id' => $event->id,
+        ]);
     }
 
     /**
@@ -43,10 +41,8 @@ class AreaFactory extends Factory
      */
     public function withRandomEvent(): static
     {
-        return $this->state(function (array $attributes): array {
-            return [
-                'event_id' => Event::query()->inRandomOrder()->first()->id ?? Event::factory()->create()->id,
-            ];
-        });
+        return $this->state(fn (array $attributes): array => [
+            'event_id' => Event::query()->inRandomOrder()->first()->id ?? Event::factory()->create()->id,
+        ]);
     }
 }

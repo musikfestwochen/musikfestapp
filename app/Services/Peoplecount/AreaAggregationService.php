@@ -268,9 +268,7 @@ class AreaAggregationService
      */
     protected function findResetWithinWindow(Carbon $startTime, Carbon $windowEnd, Collection $resetTimes): ?array
     {
-        return $resetTimes->first(function (array $reset) use ($startTime, $windowEnd): bool {
-            return $reset['at']->greaterThan($startTime) && $reset['at']->lessThanOrEqualTo($windowEnd);
-        });
+        return $resetTimes->first(fn (array $reset): bool => $reset['at']->greaterThan($startTime) && $reset['at']->lessThanOrEqualTo($windowEnd));
     }
 
     /**
@@ -280,9 +278,7 @@ class AreaAggregationService
      */
     protected function getResetValueAtWindowStart(Carbon $startTime, Collection $resetTimes): ?int
     {
-        $resetAtStart = $resetTimes->first(function (array $reset) use ($startTime) {
-            return $reset['at']->eq($startTime);
-        });
+        $resetAtStart = $resetTimes->first(fn (array $reset) => $reset['at']->eq($startTime));
 
         return $resetAtStart ? $resetAtStart['reset_value'] : null;
     }
@@ -619,21 +615,17 @@ class AreaAggregationService
             ->orderBy('id')
             ->get(['id', 'name', 'event_id']);
 
-        return $areas->map(function (Area $area) use ($now): array {
-            return [
-                'id' => $area->id,
-                'name' => $area->name,
-                'event_name' => $area->event->name,
-                'data' => $area->aggregatedCounts->map(function (AreaAggregatedCount $count) use ($now): array {
-                    return [
-                        'time' => $count->period_end->greaterThan($now)
-                            ? $now->toIso8601String()
-                            : $count->period_end->toIso8601String(),
-                        'count' => $count->count,
-                    ];
-                })->values()->all(),
-            ];
-        })->values()->all();
+        return $areas->map(fn (Area $area): array => [
+            'id' => $area->id,
+            'name' => $area->name,
+            'event_name' => $area->event->name,
+            'data' => $area->aggregatedCounts->map(fn (AreaAggregatedCount $count): array => [
+                'time' => $count->period_end->greaterThan($now)
+                    ? $now->toIso8601String()
+                    : $count->period_end->toIso8601String(),
+                'count' => $count->count,
+            ])->values()->all(),
+        ])->values()->all();
     }
 
     /**

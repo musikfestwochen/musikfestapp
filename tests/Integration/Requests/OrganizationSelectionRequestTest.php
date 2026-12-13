@@ -26,9 +26,7 @@ it('has correct rules', function () {
         ->and($rules['organization_id'])->toContain('required');
 
     // Check that there's a Rule::in constraint
-    $hasInRule = collect($rules['organization_id'])->contains(function ($rule): bool {
-        return is_object($rule) && method_exists($rule, '__toString');
-    });
+    $hasInRule = collect($rules['organization_id'])->contains(fn ($rule): bool => is_object($rule) && method_exists($rule, '__toString'));
 
     expect($hasInRule)->toBeTrue('Should have a Rule::in constraint for organization_id');
 });

@@ -17,17 +17,17 @@ use Illuminate\Support\Facades\DB;
 covers(AlertService::class);
 
 // Test helpers and DTO
-final class Graph implements ArrayAccess
+final readonly class Graph implements ArrayAccess
 {
     public function __construct(
-        public readonly Organization $org,
-        public readonly Collection $users,
-        public readonly Event $event,
-        public readonly Area $area,
-        public readonly Area $area2,
-        public readonly Organization $otherOrg,
-        public readonly Event $otherEvent,
-        public readonly Area $otherArea,
+        public Organization $org,
+        public Collection $users,
+        public Event $event,
+        public Area $area,
+        public Area $area2,
+        public Organization $otherOrg,
+        public Event $otherEvent,
+        public Area $otherArea,
     ) {}
 
     public function offsetExists(mixed $offset): bool
@@ -57,7 +57,7 @@ function enforceSqliteForeignKeys(): void
 {
     try {
         DB::statement('PRAGMA foreign_keys = ON');
-    } catch (Throwable $throwable) {
+    } catch (Throwable) {
         // noop for non-sqlite environments
     }
 }
@@ -557,7 +557,6 @@ function _extract(mixed $input): array
     $svc = svc();
     $ref = new ReflectionClass($svc);
     $m = $ref->getMethod('extractRecipientIds');
-    $m->setAccessible(true);
 
     /** @var list<int> $result */
     $result = $m->invoke($svc, $input);
@@ -930,7 +929,6 @@ it('processSingleAlert no-ops for unknown alert type (edge case)', function () {
     $svc = svc();
     $ref = new ReflectionClass($svc);
     $method = $ref->getMethod('processSingleAlert');
-    $method->setAccessible(true);
 
     // Should not throw and should not send any notifications
     $method->invoke($svc, $alert, $area);

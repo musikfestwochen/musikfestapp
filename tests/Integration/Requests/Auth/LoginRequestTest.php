@@ -169,7 +169,7 @@ describe('rate limiting', function () {
 
             try {
                 $request->authenticate();
-            } catch (ValidationException $e) {
+            } catch (ValidationException) {
                 // Expected - invalid credentials
             }
         }
@@ -223,7 +223,7 @@ describe('rate limiting', function () {
 
             try {
                 $request->authenticate();
-            } catch (ValidationException $e) {
+            } catch (ValidationException) {
                 // Expected - invalid credentials
             }
         }

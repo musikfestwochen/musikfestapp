@@ -33,9 +33,7 @@ it('allows requests with valid token and allowed IP', function () {
         'HTTP_X_WEBCRON_TOKEN' => 'test-secret-token',
     ]);
 
-    $response = $middleware->handle($request, function ($req): Response {
-        return new Response('Success', 200);
-    });
+    $response = $middleware->handle($request, fn ($req): Response => new Response('Success', 200));
 
     expect($response->getStatusCode())->toBe(200)
         ->and($response->getContent())->toBe('Success');
@@ -56,9 +54,7 @@ it('blocks requests with invalid token', function () {
         'REMOTE_ADDR' => '127.0.0.1',
         'HTTP_X_WEBCRON_TOKEN' => 'invalid-token',
     ]);
-    expect(fn (): Response => $middleware->handle($request, function ($req): Response {
-        return new Response('Success', 200);
-    }))->toThrow(HttpException::class, 'Invalid webcron token provided. Please check your configuration.');
+    expect(fn (): Response => $middleware->handle($request, fn ($req): Response => new Response('Success', 200)))->toThrow(HttpException::class, 'Invalid webcron token provided. Please check your configuration.');
 });
 
 it('blocks requests with missing token', function () {
@@ -75,9 +71,7 @@ it('blocks requests with missing token', function () {
     $request = Request::create('/api/webcron', 'POST', [], [], [], [
         'REMOTE_ADDR' => '127.0.0.1',
     ]);
-    expect(fn (): Response => $middleware->handle($request, function ($req): Response {
-        return new Response('Success', 200);
-    }))->toThrow(HttpException::class, 'Invalid webcron token provided. Please check your configuration.');
+    expect(fn (): Response => $middleware->handle($request, fn ($req): Response => new Response('Success', 200)))->toThrow(HttpException::class, 'Invalid webcron token provided. Please check your configuration.');
 });
 
 it('blocks requests from disallowed IP addresses', function () {
@@ -95,9 +89,7 @@ it('blocks requests from disallowed IP addresses', function () {
         'REMOTE_ADDR' => '127.0.0.1', // Not in allowed list
         'HTTP_X_WEBCRON_TOKEN' => 'test-secret-token',
     ]);
-    expect(fn (): Response => $middleware->handle($request, function ($req): Response {
-        return new Response('Success', 200);
-    }))->toThrow(HttpException::class, 'IP address not allowed');
+    expect(fn (): Response => $middleware->handle($request, fn ($req): Response => new Response('Success', 200)))->toThrow(HttpException::class, 'IP address not allowed');
 });
 
 it('blocks all requests when API is unavailable', function () {
@@ -113,9 +105,7 @@ it('blocks all requests when API is unavailable', function () {
         'REMOTE_ADDR' => '127.0.0.1',
         'HTTP_X_WEBCRON_TOKEN' => 'test-secret-token',
     ]);
-    expect(fn (): Response => $middleware->handle($request, function ($req): Response {
-        return new Response('Success', 200);
-    }))->toThrow(HttpException::class, 'IP address not allowed');
+    expect(fn (): Response => $middleware->handle($request, fn ($req): Response => new Response('Success', 200)))->toThrow(HttpException::class, 'IP address not allowed');
 });
 
 it('blocks all requests when API returns invalid data', function () {
@@ -133,9 +123,7 @@ it('blocks all requests when API returns invalid data', function () {
         'REMOTE_ADDR' => '127.0.0.1',
         'HTTP_X_WEBCRON_TOKEN' => 'test-secret-token',
     ]);
-    expect(fn (): Response => $middleware->handle($request, function ($req): Response {
-        return new Response('Success', 200);
-    }))->toThrow(HttpException::class, 'IP address not allowed');
+    expect(fn (): Response => $middleware->handle($request, fn ($req): Response => new Response('Success', 200)))->toThrow(HttpException::class, 'IP address not allowed');
 });
 
 it('uses cached IP addresses on subsequent requests', function () {
@@ -155,22 +143,16 @@ it('uses cached IP addresses on subsequent requests', function () {
     ]);
 
     // First request - should fetch from API
-    $response1 = $middleware->handle($request, function ($req): Response {
-        return new Response('Success', 200);
-    });
+    $response1 = $middleware->handle($request, fn ($req): Response => new Response('Success', 200));
 
     // Verify the API was called once
-    Http::assertSent(function ($request): bool {
-        return $request->url() === 'https://api.cron-job.org/executor-nodes.json';
-    });
+    Http::assertSent(fn ($request): bool => $request->url() === 'https://api.cron-job.org/executor-nodes.json');
 
     // Clear HTTP fake to ensure no more calls are made
     Http::fake([]);
 
     // Second request - should use cache
-    $response2 = $middleware->handle($request, function ($req): Response {
-        return new Response('Success', 200);
-    });
+    $response2 = $middleware->handle($request, fn ($req): Response => new Response('Success', 200));
 
     expect($response1->getStatusCode())->toBe(200)
         ->and($response2->getStatusCode())->toBe(200);
@@ -194,9 +176,7 @@ it('handles network timeouts gracefully', function () {
         'REMOTE_ADDR' => '127.0.0.1',
         'HTTP_X_WEBCRON_TOKEN' => 'test-secret-token',
     ]);
-    expect(fn (): Response => $middleware->handle($request, function ($req): Response {
-        return new Response('Success', 200);
-    }))->toThrow(HttpException::class, 'IP address not allowed');
+    expect(fn (): Response => $middleware->handle($request, fn ($req): Response => new Response('Success', 200)))->toThrow(HttpException::class, 'IP address not allowed');
 });
 
 it('works with the actual webcron route', function () {
@@ -260,7 +240,5 @@ it('handles short tokens correctly in maskToken method', function () {
         'REMOTE_ADDR' => '127.0.0.1',
         'HTTP_X_WEBCRON_TOKEN' => 'bad',
     ]);
-    expect(fn (): Response => $middleware->handle($request, function ($req): Response {
-        return new Response('Success', 200);
-    }))->toThrow(HttpException::class, 'Invalid webcron token provided. Please check your configuration.');
+    expect(fn (): Response => $middleware->handle($request, fn ($req): Response => new Response('Success', 200)))->toThrow(HttpException::class, 'Invalid webcron token provided. Please check your configuration.');
 });

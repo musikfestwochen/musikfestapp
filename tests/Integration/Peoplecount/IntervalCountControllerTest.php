@@ -14,9 +14,7 @@ it('calls IntervalCountService with authenticated sensor and payload', function 
     $mock = Mockery::mock(IntervalCountService::class);
     $mock->shouldReceive('processIntervalCount')
         ->once()
-        ->withArgs(function ($argSensor, $argData) use ($sensor, $payload): bool {
-            return $argSensor->id === $sensor->id && $argData === $payload;
-        })
+        ->withArgs(fn ($argSensor, $argData): bool => $argSensor->id === $sensor->id && $argData === $payload)
         ->andReturn(2); // Return number of processed records
 
     $this->app->instance(IntervalCountService::class, $mock);
@@ -40,9 +38,7 @@ it('returns 200 when no records are processed', function () {
     $mock = Mockery::mock(IntervalCountService::class);
     $mock->shouldReceive('processIntervalCount')
         ->once()
-        ->withArgs(function ($argSensor, $argData) use ($sensor, $payload): bool {
-            return $argSensor->id === $sensor->id && $argData === $payload;
-        })
+        ->withArgs(fn ($argSensor, $argData): bool => $argSensor->id === $sensor->id && $argData === $payload)
         ->andReturn(0); // Return 0 processed records
 
     $this->app->instance(IntervalCountService::class, $mock);
@@ -342,9 +338,7 @@ it('accepts empty request body', function () {
     $mock = Mockery::mock(IntervalCountService::class);
     $mock->shouldReceive('processIntervalCount')
         ->once()
-        ->withArgs(function ($argSensor, $argData) use ($sensor): bool {
-            return $argSensor->id === $sensor->id && $argData === [];
-        })
+        ->withArgs(fn ($argSensor, $argData): bool => $argSensor->id === $sensor->id && $argData === [])
         ->andReturn(0);
 
     $this->app->instance(IntervalCountService::class, $mock);

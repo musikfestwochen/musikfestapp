@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 use App\Enums\StageSafety\SensorType;
 
 it('defines the Broadweigh BW-WSS sensor type', function () {

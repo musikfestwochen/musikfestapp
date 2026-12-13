@@ -39,11 +39,9 @@ class AreaAggregatedCountFactory extends Factory
      */
     public function withArea(Area $area): static
     {
-        return $this->state(function (array $attributes) use ($area): array {
-            return [
-                'area_id' => $area->id,
-            ];
-        });
+        return $this->state(fn (array $attributes): array => [
+            'area_id' => $area->id,
+        ]);
     }
 
     /**
@@ -51,11 +49,9 @@ class AreaAggregatedCountFactory extends Factory
      */
     public function withPeriod(Carbon $start, Carbon $end): static
     {
-        return $this->state(function (array $attributes) use ($start, $end): array {
-            return [
-                'period_start' => $start,
-                'period_end' => $end,
-            ];
-        });
+        return $this->state(fn (array $attributes): array => [
+            'period_start' => $start,
+            'period_end' => $end,
+        ]);
     }
 }

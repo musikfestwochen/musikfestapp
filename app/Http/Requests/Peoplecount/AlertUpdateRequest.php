@@ -47,7 +47,7 @@ class AlertUpdateRequest extends FormRequest
         }
 
         if (array_key_exists('recipients', $payload) && is_array($payload['recipients'])) {
-            $payload['recipients'] = array_map('intval', $payload['recipients']);
+            $payload['recipients'] = array_map(intval(...), $payload['recipients']);
         }
 
         return $payload;

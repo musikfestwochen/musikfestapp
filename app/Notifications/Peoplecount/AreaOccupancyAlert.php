@@ -14,21 +14,10 @@ class AreaOccupancyAlert extends Notification implements ShouldQueue
 {
     use Queueable;
 
-    /** @var list<string> */
-    public array $channels;
-
     /**
      * @param  list<string>  $channels
      */
-    public function __construct(
-        public string $eventName,
-        public string $areaName,
-        public int $currentOccupancy,
-        public int $configuredThreshold,
-        array $channels = ['mail', 'vonage'],
-    ) {
-        $this->channels = $channels;
-    }
+    public function __construct(public string $eventName, public string $areaName, public int $currentOccupancy, public int $configuredThreshold, public array $channels = ['mail', 'vonage']) {}
 
     /**
      * @return list<string>

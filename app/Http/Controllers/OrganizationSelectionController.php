@@ -13,15 +13,10 @@ use Inertia\Response;
 
 class OrganizationSelectionController extends Controller
 {
-    protected OrganizationSelectionService $organizationSelectionService;
-
     /**
      * Create a new controller instance.
      */
-    public function __construct(OrganizationSelectionService $organizationSelectionService)
-    {
-        $this->organizationSelectionService = $organizationSelectionService;
-    }
+    public function __construct(protected OrganizationSelectionService $organizationSelectionService) {}
 
     /**
      * Show the organization selection page.

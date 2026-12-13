@@ -14,6 +14,14 @@ inputs:
     description: PHP coverage driver
     required: false
     default: 'xdebug'
+  setup-php:
+    description: Set up PHP and Composer
+    required: false
+    default: 'true'
+  setup-node:
+    description: Set up Node.js and npm cache
+    required: false
+    default: 'true'
   php-extensions:
     description: Comma-separated PHP extensions to enable
     required: false
@@ -33,7 +41,7 @@ inputs:
   node-install-command:
     description: Node install command
     required: false
-    default: 'npm i'
+    default: 'npm ci'
   bootstrap-laravel:
     description: Bootstrap Laravel env and key
     required: false
@@ -59,6 +67,7 @@ runs:
   using: composite
   steps:
     - name: Setup PHP
+      if: ${{ inputs.setup-php == 'true' }}
       uses: shivammathur/setup-php@v2
       with:
         php-version: ${{ inputs.php-version }}
@@ -67,16 +76,18 @@ runs:
         extensions: ${{ inputs.php-extensions }}
 
     - name: Setup Node
-      uses: actions/setup-node@v6
+      if: ${{ inputs.setup-node == 'true' }}
+      uses: actions/setup-node@v7
       with:
         node-version: ${{ inputs.node-version }}
         cache: npm
+        cache-dependency-path: package-lock.json
 
-    - name: Cache Composer dependencies
+    - name: Cache Composer downloads
       if: ${{ inputs.install-php-dependencies == 'true' }}
       uses: actions/cache@v5
       with:
-        path: vendor
+        path: ~/.composer/cache/files
         key: composer-${{ hashFiles('**/composer.lock') }}
         restore-keys: |
           composer-

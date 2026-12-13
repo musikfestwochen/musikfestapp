@@ -538,9 +538,7 @@ it('correctly aggregates with recurring resets in multiple timezones', function 
 
     // Sort all occurrences by time to determine which reset happens last
     $allOccurrences = array_merge($firstOccurrences, $secondOccurrences);
-    usort($allOccurrences, function ($a, $b): int|float {
-        return $a->getTimestamp() - $b->getTimestamp();
-    });
+    usort($allOccurrences, fn ($a, $b): int|float => $a->getTimestamp() - $b->getTimestamp());
 
     // The last reset is the one that determines the final count
     $lastResetTime = end($allOccurrences);
