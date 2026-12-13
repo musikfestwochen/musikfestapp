@@ -27,11 +27,11 @@
         "@playwright/test": "^1.64.1",
         "@tailwindcss/vite": "^4.3.4",
         "@testing-library/vue": "^8.1.0",
-        "@types/node": "26.6.6",
+        "@types/node": "26.6.12",
         "@vitest/coverage-v8": "^5.1.0",
         "@vitest/ui": "^5.1.0",
         "@vue/eslint-config-typescript": "14.9.0",
-        "@vue/test-utils": "2.5.1",
+        "@vue/test-utils": "2.6.0",
         "dotenv": "18.0.10",
         "eslint": "^10.14.0",
         "eslint-config-prettier": "^10.1.8",
@@ -46,7 +46,7 @@
         "typescript-eslint": "^8.72.1",
         "vite-plugin-image-optimizer": "^2.0.3",
         "vitest": "^5.1.0",
-        "vue-tsc": "3.3.13"
+        "vue-tsc": "3.4.1"
     },
     "dependencies": {
         "@headlessui/vue": "^1.7.23",
@@ -63,11 +63,11 @@
         "clsx": "^2.1.1",
         "concurrently": "^10.0.6",
         "laravel-vite-plugin": "^3.2.0",
-        "lucide": "1.67.0",
+        "lucide": "1.89.0",
         "lucide-vue-next": "1.0.0",
         "radix-vue": "^1.9.17",
         "reka-ui": "^2.11.0",
-        "tailwind-merge": "3.7.0",
+        "tailwind-merge": "3.7.3",
         "tailwindcss": "^4.3.4",
         "tailwindcss-animate": "^1.0.7",
         "typescript": "^6.0.3",
@@ -76,7 +76,7 @@
         "ziggy-js": "^2.6.5"
     },
     "optionalDependencies": {
-        "@rollup/rollup-linux-x64-gnu": "4.67.4",
+        "@rollup/rollup-linux-x64-gnu": "4.70.2",
         "@tailwindcss/oxide-linux-x64-gnu": "^4.3.4",
         "lightningcss-linux-x64-gnu": "^1.33.0"
     },
