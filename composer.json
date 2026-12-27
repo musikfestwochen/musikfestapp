@@ -106,6 +106,12 @@
         "test:coverage:ci": [
             "pest --ci --coverage --parallel --min=100"
         ],
+        "test:coverage:shard": [
+            "pest --ci --coverage --parallel"
+        ],
+        "test:coverage:merge": [
+            "pest --ci --shards-coverage --min=100"
+        ],
         "test:coverage:ai": [
             "pest --coverage --parallel --min=100 --no-tia --compact --no-progress --coverage-text=storage/logs/precommit-ai-coverage.txt --only-summary-for-coverage-text"
         ],

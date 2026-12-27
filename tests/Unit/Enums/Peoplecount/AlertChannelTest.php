@@ -7,7 +7,7 @@ describe('AlertChannel enum', function () {
         $cases = AlertChannel::cases();
         expect($cases)->toHaveCount(2);
 
-        $values = array_map(fn (AlertChannel $c) => $c->value, $cases);
+        $values = array_map(fn (AlertChannel $c): string => $c->value, $cases);
         expect($values)->toContain('vonage', 'email')
             ->and(AlertChannel::Vonage->value)->toBe('vonage')
             ->and(AlertChannel::Email->value)->toBe('email');

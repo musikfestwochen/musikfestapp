@@ -31,7 +31,7 @@
         "@vitest/coverage-v8": "^5.1.0",
         "@vitest/ui": "^5.1.0",
         "@vue/eslint-config-typescript": "14.9.0",
-        "@vue/test-utils": "2.6.0",
+        "@vue/test-utils": "^2.4.11",
         "dotenv": "18.0.10",
         "eslint": "^10.14.0",
         "eslint-config-prettier": "^10.1.8",
@@ -42,9 +42,9 @@
         "prettier-plugin-organize-imports": "^4.3.0",
         "prettier-plugin-tailwindcss": "^0.8.1",
         "sharp": "^0.35.5",
-        "svgo": "^4.1.0",
+        "svgo": "^3.0.3",
         "typescript-eslint": "^8.76.0",
-        "vite-plugin-image-optimizer": "^2.0.3",
+        "vite-plugin-image-optimizer": "^2.0.1",
         "vitest": "^5.1.0",
         "vue-tsc": "3.4.3"
     },
@@ -83,5 +83,9 @@
     "overrides": {
         "js-beautify": "2.0.3",
         "shell-quote": "1.12.0"
+    },
+    "allowScripts": {
+        "fsevents": false,
+        "vue-demi@0.14.10": true
     }
 }
