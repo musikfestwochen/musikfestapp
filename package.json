@@ -83,5 +83,9 @@
     "overrides": {
         "js-beautify": "2.0.3",
         "shell-quote": "1.12.0"
+    },
+    "allowScripts": {
+        "fsevents": false,
+        "vue-demi@0.14.10": true
     }
 }
